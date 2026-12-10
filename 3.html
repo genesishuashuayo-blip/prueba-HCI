@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Modo Accesible y Lectura Fácil</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="accessible-mode">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="brand">
+        <a href="index.html" class="brand-logo" aria-label="Inicio Conecta Empleo">
+          <span class="logo-mark" aria-hidden="true">CE</span>
+          <span>Conecta Empleo</span>
+        </a>
+      </div>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html" class="nav-link">Estudiantes y Egresados</a></li>
+          <li><a href="profesionales.html" class="nav-link">Profesionales y Reconversión</a></li>
+          <li><a href="accesible.html" class="nav-link active" aria-current="page">Modo Accesible y Guiado</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <section class="hero-section" aria-labelledby="titulo-acc">
+      <h1 id="titulo-acc">Búsqueda de Empleo Paso a Paso y Sin Tecnicismos</h1>
+      <p>Interfaz simplificada con tipografía ampliada, lenguaje claro y asistente de lectura fácil.</p>
+
+      <div class="accessibility-toolbar" role="region" aria-label="Herramientas de lectura y tamaño de texto">
+        <button type="button" id="btn-texto-grande" class="btn-secondary" aria-pressed="false">Aumentar tamaño de letra</button>
+        <button type="button" id="btn-leer-pagina" class="btn-secondary">Escuchar resumen en voz alta</button>
+      </div>
+    </section>
+
+    <section class="card ai-panel" aria-labelledby="titulo-traductor">
+      <div class="ai-badge">Asistente IA · Lenguaje Claro</div>
+      <h2 id="titulo-traductor">Traductor de Términos Laborales</h2>
+      <p>Si un aviso tiene palabras difíciles o en inglés, pégalas aquí para explicarlas de forma sencilla.</p>
+
+      <form id="form-traductor" class="grid-form-single">
+        <div class="form-group">
+          <label for="texto-tecnico">Escribe o selecciona una frase del aviso de empleo</label>
+          <input type="text" id="texto-tecnico" name="texto-tecnico" value="Se requiere manejo de ERP, trabajo bajo presión y modalidad Full-Time">
+        </div>
+        <button type="submit" class="btn-cta">Explicar en palabras sencillas</button>
+      </form>
+
+      <div id="resultado-traduccion" class="ai-output large-readable" aria-live="polite">
+        <p><strong>Traducción sencilla:</strong></p>
+        <ul>
+          <li><strong>ERP:</strong> Programa de computadora para registrar ventas, inventarios o pagos de la empresa.</li>
+          <li><strong>Full-Time:</strong> Trabajo a tiempo completo (8 horas diarias, 48 horas a la semana).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="titulo-postulacion-simple">
+      <h2 id="titulo-postulacion-simple">Postulación Rápida y Segura</h2>
+      <p>Solo pedimos 3 datos básicos. Te confirmaremos en pantalla cuando tu envío esté listo.</p>
+
+      <form id="form-simple" class="grid-form-single" novalidate>
+        <div class="form-group">
+          <label for="nombre-simple">1. Tu nombre y apellido</label>
+          <input type="text" id="nombre-simple" name="nombre-simple" required placeholder="Ejemplo: María Torres">
+        </div>
+
+        <div class="form-group">
+          <label for="telefono-simple">2. Tu número de celular (para llamarte)</label>
+          <input type="tel" id="telefono-simple" name="telefono-simple" required placeholder="Ejemplo: 999888777">
+        </div>
+
+        <div class="form-group">
+          <label for="puesto-simple">3. ¿En qué te gustaría trabajar?</label>
+          <select id="puesto-simple" name="puesto-simple">
+            <option value="Atención al cliente">Atención al cliente y ventas</option>
+            <option value="Asistente administrativo">Asistente de oficina / administrativo</option>
+            <option value="Almacén y logística">Almacén, reparto y logística</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-cta btn-large">Enviar mi postulación ahora</button>
+      </form>
+
+      <div id="confirmacion-simple" class="confirmation-box" role="status" aria-live="assertive" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Empleo © 2026 · Accesibilidad e Inclusión Laboral para Todos.</p>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

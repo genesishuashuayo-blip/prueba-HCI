@@ -1,0 +1,472 @@
+/* ==========================================================================
+   Sistema de Diseño Conecta Empleo (Regla 60-30-10)
+   - 60% Dominante: Blanco hueso #F7F9FC (Fondos)
+   - 30% Secundario: Azul marino #0B2545 (Barra superior, títulos, bordes)
+   - 10% Acento: Rojo vino #722F37 (Exclusivo CTA principal, texto azul marino)
+   ========================================================================== */
+
+:root {
+  --color-bg: #F7F9FC;         /* 60% Dominante */
+  --color-surface: #FFFFFF;    /* Superficie de tarjetas */
+  --color-primary: #0B2545;    /* 30% Secundario */
+  --color-accent: #722F37;     /* 10% Acento Rojo Vino */
+  --color-border: #0B2545;
+  --color-muted-border: #CBD5E1;
+  --focus-ring: #0B2545;
+  --font-base: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+html.large-font {
+  font-size: 20px;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-family: var(--font-base);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Indicador de foco visible para navegación por teclado (WCAG 2.4.7) */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.site-header :focus-visible {
+  outline: 3px solid var(--color-bg);
+  outline-offset: 3px;
+}
+
+/* Enlace de salto accesible */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 4px;
+  text-decoration: none;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ==========================================================================
+   Barra de Navegación Superior (30% Azul Marino #0B2545)
+   ========================================================================== */
+.site-header {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  border-bottom: 4px solid var(--color-primary);
+  padding: 1rem 0;
+}
+
+.header-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-bg);
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--color-bg);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  display: inline-block;
+  color: var(--color-bg);
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 600;
+  border: 2px solid transparent;
+  transition: background-color 0.2s ease;
+}
+
+.nav-link:hover {
+  border-color: var(--color-bg);
+}
+
+.nav-link.active {
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Contenido Principal y Jerarquía
+   ========================================================================== */
+main {
+  flex: 1;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.hero-section {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+h1 {
+  color: var(--color-primary);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  color: var(--color-primary);
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  color: var(--color-primary);
+  font-size: 1.15rem;
+}
+
+.small-text {
+  font-size: 0.92rem;
+  margin-bottom: 0.75rem;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.two-col-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 860px) {
+  .two-col-layout {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: start;
+  }
+}
+
+/* ==========================================================================
+   Formularios y Controles
+   ========================================================================== */
+.grid-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .grid-form {
+    grid-template-columns: 2fr 1.2fr auto;
+    align-items: end;
+  }
+}
+
+.grid-form-single {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+input[type="text"],
+input[type="tel"],
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.85rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color-primary);
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.fieldset-clean {
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.fieldset-clean legend {
+  font-weight: 700;
+  padding: 0 0.5rem;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+  accent-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Botones (10% Acento Rojo Vino #722F37 con texto Azul Marino #0B2545)
+   ========================================================================== */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.7rem 1.35rem;
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  border: 2px solid var(--color-primary);
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-cta:hover {
+  filter: brightness(1.08);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.7rem 1.2rem;
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 2px solid var(--color-primary);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.btn-large {
+  font-size: 1.15rem;
+  padding: 0.9rem 1.5rem;
+}
+
+/* ==========================================================================
+   Tarjetas de Empleo, Badges y Paneles IA
+   ========================================================================== */
+.job-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.badge,
+.ai-badge,
+.status-pill {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 2px solid var(--color-primary);
+  border-radius: 4px;
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+}
+
+.ai-badge {
+  margin-bottom: 0.6rem;
+}
+
+.checklist {
+  list-style: none;
+  margin: 0.85rem 0 1.1rem;
+}
+
+.checklist li {
+  margin-bottom: 0.35rem;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ai-output {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: var(--color-bg);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 4px;
+}
+
+.ai-output ul {
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.status-list {
+  list-style: none;
+}
+
+.status-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-muted-border);
+}
+
+.status-msg {
+  margin-top: 0.75rem;
+  font-weight: 700;
+  min-height: 1.4rem;
+}
+
+/* ==========================================================================
+   Tabla Comparativa
+   ========================================================================== */
+.table-responsive {
+  overflow-x: auto;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  margin-top: 0.5rem;
+}
+
+.comparison-table caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 0.85rem;
+  border: 2px solid var(--color-primary);
+  vertical-align: middle;
+}
+
+.comparison-table thead th {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* ==========================================================================
+   Modo Accesible
+   ========================================================================== */
+.accessibility-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.accessible-mode p,
+.accessible-mode li,
+.accessible-mode label {
+  font-size: 1.1rem;
+}
+
+.confirmation-box {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  background-color: var(--color-bg);
+  border: 3px solid var(--color-primary);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  padding: 1.25rem 0;
+  text-align: center;
+  font-size: 0.95rem;
+}

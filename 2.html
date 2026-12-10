@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Profesionales y Reconversión Laboral</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="brand">
+        <a href="index.html" class="brand-logo" aria-label="Inicio Conecta Empleo">
+          <span class="logo-mark" aria-hidden="true">CE</span>
+          <span>Conecta Empleo</span>
+        </a>
+      </div>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html" class="nav-link">Estudiantes y Egresados</a></li>
+          <li><a href="profesionales.html" class="nav-link active" aria-current="page">Profesionales y Reconversión</a></li>
+          <li><a href="accesible.html" class="nav-link">Modo Accesible y Guiado</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <section class="hero-section" aria-labelledby="titulo-prof">
+      <h1 id="titulo-prof">Compara oportunidades y explora nuevos sectores con tus habilidades</h1>
+      <p>Evalúa salario, modalidad y crecimiento lado a lado, y gestiona la privacidad de tu perfil profesional.</p>
+    </section>
+
+    <section class="card" aria-labelledby="titulo-comparador">
+      <h2 id="titulo-comparador">Comparador Ejecutivo de Vacantes</h2>
+      <div class="table-responsive">
+        <table class="comparison-table">
+          <caption>Comparación detallada de vacantes seleccionadas</caption>
+          <thead>
+            <tr>
+              <th scope="col">Criterio</th>
+              <th scope="col">Líder de Producto Digital (Banca)</th>
+              <th scope="col">Especialista UX Research (EdTech)</th>
+              <th scope="col">Consultor de Transformación (Retail)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Remuneración</th>
+              <td>S/ 7,500 - S/ 8,800</td>
+              <td>S/ 6,200 - S/ 7,000</td>
+              <td>S/ 6,800 - S/ 7,900</td>
+            </tr>
+            <tr>
+              <th scope="row">Modalidad y Ubicación</th>
+              <td>Híbrido (San Isidro, 2 días/sem)</td>
+              <td>100% Remoto</td>
+              <td>Híbrido (Miraflores, 3 días/sem)</td>
+            </tr>
+            <tr>
+              <th scope="row">Beneficios Clave</th>
+              <td>EPS 100%, Bono anual, Capacitación</td>
+              <td>Horario flexible, Bono equipamiento</td>
+              <td>EPS 80%, Línea de carrera regional</td>
+            </tr>
+            <tr>
+              <th scope="row">Compatibilidad IA</th>
+              <td>92% (Gestión ágil + Analítica)</td>
+              <td>86% (Investigación + Síntesis)</td>
+              <td>89% (Procesos + Liderazgo)</td>
+            </tr>
+            <tr>
+              <th scope="row">Acción</th>
+              <td><button type="button" class="btn-cta btn-postular" data-puesto="Líder de Producto Digital">Postular</button></td>
+              <td><button type="button" class="btn-secondary btn-postular" data-puesto="Especialista UX Research">Postular</button></td>
+              <td><button type="button" class="btn-secondary btn-postular" data-puesto="Consultor de Transformación">Postular</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="feedback-profesional" class="status-msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="two-col-layout">
+      <section class="card ai-panel" aria-labelledby="titulo-reconversion">
+        <div class="ai-badge">Motor IA de Habilidades Transferibles</div>
+        <h2 id="titulo-reconversion">Explorador de Reconversión Laboral</h2>
+        <form id="form-reconversion" class="grid-form-single">
+          <div class="form-group">
+            <label for="sector-actual">Tu sector actual</label>
+            <input type="text" id="sector-actual" name="sector-actual" value="Operaciones y Logística">
+          </div>
+          <div class="form-group">
+            <label for="habilidades-clave">Habilidades que deseas transferir</label>
+            <input type="text" id="habilidades-clave" name="habilidades-clave" value="Gestión de KPIs, optimización de procesos, liderazgo">
+          </div>
+          <button type="submit" class="btn-cta">Analizar sectores compatibles</button>
+        </form>
+        <div id="resultado-reconversion" class="ai-output" aria-live="polite">
+          <p><strong>Sectores compatibles sugeridos:</strong> Tecnología (Product Operations) y Salud Digital (Gestión de Calidad).</p>
+          <p class="small-text">Criterio IA: Coincidencia del 85% en competencias transversales de mejora continua.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="titulo-privacidad">
+        <h2 id="titulo-privacidad">Control de Privacidad y Visibilidad</h2>
+        <p class="small-text">Decide exactamente qué información compartes con las organizaciones:</p>
+        <form id="form-privacidad">
+          <fieldset class="fieldset-clean">
+            <legend>Permisos de acceso a tu perfil</legend>
+            <div class="checkbox-row">
+              <input type="checkbox" id="perm-cv" checked>
+              <label for="perm-cv">Mostrar currículum completo solo a empresas donde postule</label>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="perm-anonimo" checked>
+              <label for="perm-anonimo">Ocultar nombre y empresa actual en búsquedas abiertas</label>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="perm-certificados">
+              <label for="perm-certificados">Compartir certificados académicos automáticamente</label>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn-secondary">Guardar preferencias de privacidad</button>
+        </form>
+        <p id="estado-privacidad" class="status-msg" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Empleo © 2026 · Plataforma de Empleabilidad y Desarrollo Profesional.</p>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

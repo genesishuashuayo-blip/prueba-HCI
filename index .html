@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Estudiantes y Recién Egresados</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="brand">
+        <a href="index.html" class="brand-logo" aria-label="Inicio Conecta Empleo">
+          <span class="logo-mark" aria-hidden="true">CE</span>
+          <span>Conecta Empleo</span>
+        </a>
+      </div>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html" class="nav-link active" aria-current="page">Estudiantes y Egresados</a></li>
+          <li><a href="profesionales.html" class="nav-link">Profesionales y Reconversión</a></li>
+          <li><a href="accesible.html" class="nav-link">Modo Accesible y Guiado</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <section class="hero-section" aria-labelledby="titulo-estudiantes">
+      <h1 id="titulo-estudiantes">Impulsa tu primer empleo con claridad y sin filtros ocultos</h1>
+      <p>Encuentra convocatorias acordes a tu nivel académico, verifica requisitos antes de postular y recibe rutas de aprendizaje recomendadas.</p>
+    </section>
+
+    <section class="card search-card" aria-labelledby="titulo-busqueda">
+      <h2 id="titulo-busqueda">Buscador de Oportunidades Iniciales</h2>
+      <form id="form-busqueda-estudiantes" class="grid-form">
+        <div class="form-group">
+          <label for="palabra-clave">Área o puesto de interés</label>
+          <input type="text" id="palabra-clave" name="palabra-clave" placeholder="Ej. Practicante de Sistemas, Diseño UX">
+        </div>
+        <div class="form-group">
+          <label for="modalidad-est">Modalidad de trabajo</label>
+          <select id="modalidad-est" name="modalidad">
+            <option value="todas">Todas las modalidades</option>
+            <option value="remoto">100% Remoto</option>
+            <option value="hibrido">Híbrido</option>
+            <option value="presencial">Presencial</option>
+          </select>
+        </div>
+        <div class="form-group form-action">
+          <button type="submit" class="btn-cta">Buscar oportunidades</button>
+        </div>
+      </form>
+      <p id="estado-busqueda" class="status-msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="two-col-layout">
+      <section aria-labelledby="titulo-ofertas">
+        <h2 id="titulo-ofertas">Convocatorias Verificadas para Ti</h2>
+
+        <article class="card job-card" data-modalidad="hibrido">
+          <div class="job-header">
+            <h3>Practicante Preprofesional de Desarrollo Web</h3>
+            <span class="badge">Híbrido · Lima</span>
+          </div>
+          <p class="job-meta"><strong>Subvención:</strong> S/ 1,300 · <strong>Cierre:</strong> 20 Dic 2026</p>
+          <ul class="checklist" aria-label="Requisitos indispensables">
+            <li>✔ Estudiante de 7mo ciclo en adelante (Ingeniería de Software / Sistemas)</li>
+            <li>✔ Conocimientos básicos de HTML5, CSS3 y Git</li>
+          </ul>
+          <div class="card-actions">
+            <button type="button" class="btn-cta btn-postular" data-puesto="Practicante Preprofesional de Desarrollo Web">Postular con 1 clic</button>
+            <button type="button" class="btn-secondary btn-guardar" data-puesto="Practicante Preprofesional de Desarrollo Web">Guardar recordatorio</button>
+          </div>
+        </article>
+
+        <article class="card job-card" data-modalidad="remoto">
+          <div class="job-header">
+            <h3>Trainee de Análisis de Datos Junior</h3>
+            <span class="badge">Remoto · Nacional</span>
+          </div>
+          <p class="job-meta"><strong>Salario:</strong> S/ 2,200 · <strong>Cierre:</strong> 24 Dic 2026</p>
+          <ul class="checklist" aria-label="Requisitos indispensables">
+            <li>✔ Egresado reciente (0 a 1 año de experiencia)</li>
+            <li>✔ Manejo de Excel intermedio y SQL básico</li>
+          </ul>
+          <div class="card-actions">
+            <button type="button" class="btn-cta btn-postular" data-puesto="Trainee de Análisis de Datos Junior">Postular con 1 clic</button>
+            <button type="button" class="btn-secondary btn-guardar" data-puesto="Trainee de Análisis de Datos Junior">Guardar recordatorio</button>
+          </div>
+        </article>
+      </section>
+
+      <aside aria-labelledby="titulo-ia-estudiantes">
+        <section class="card ai-panel">
+          <div class="ai-badge">Asistente IA · Bajo tu control</div>
+          <h2 id="titulo-ia-estudiantes">Ruta de Capacitación Sugerida</h2>
+          <p class="small-text">Sugerencia generada según tus búsquedas recientes. Puedes ajustar los criterios cuando desees:</p>
+
+          <form id="form-criterios-ia" class="ai-controls">
+            <div class="form-group">
+              <label for="meta-rol">Rol objetivo para IA</label>
+              <select id="meta-rol" name="meta-rol">
+                <option value="frontend">Desarrollador Front-End Jr.</option>
+                <option value="datos">Analista de Datos Jr.</option>
+                <option value="ux">Diseñador UX/UI Jr.</option>
+              </select>
+            </div>
+            <button type="button" id="btn-actualizar-ia" class="btn-secondary">Actualizar ruta IA</button>
+          </form>
+
+          <div id="resultado-ia-estudiantes" class="ai-output" aria-live="polite">
+            <p><strong>Brecha detectada:</strong> Accesibilidad Web (WCAG) y JavaScript DOM.</p>
+            <p><strong>Curso gratuito recomendado:</strong> Fundamentos de Interfaces Accesibles (12h · Certificado).</p>
+          </div>
+        </section>
+
+        <section class="card tracking-panel" aria-labelledby="titulo-seguimiento">
+          <h2 id="titulo-seguimiento">Estado de Postulaciones</h2>
+          <ul id="lista-postulaciones" class="status-list">
+            <li>
+              <strong>Asistente TI - TechSur</strong>
+              <span class="status-pill">CV Recibido · En revisión</span>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Empleo © 2026 · Plataforma de Empleabilidad y Desarrollo Profesional.</p>
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
